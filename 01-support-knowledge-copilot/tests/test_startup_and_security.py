@@ -16,10 +16,16 @@ from app import main
 from app.main import app
 
 
-def test_lifespan_is_wired_into_the_app():
-    # FastAPI stores the handler as-is when it is passed, and substitutes a
-    # no-op default when it is not. Identity is the precise check.
-    assert app.router.lifespan_context is main.lifespan, (
+def test_lifespan_is_wired_into_the_app(monkeypatch):
+    # Behavioural check: entering the app's lifespan must index the corpus.
+    # (Newer FastAPI wraps the handler, so an identity check no longer works.)
+    from app.retrieval.hybrid import HybridRetriever
+
+    fresh = HybridRetriever()
+    monkeypatch.setattr(main, "_retriever", fresh)
+    with TestClient(app):
+        pass
+    assert fresh._chunks, (
         "app/main.py defines lifespan() but does not pass it to FastAPI(); "
         "startup will never index the corpus"
     )
