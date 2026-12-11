@@ -1,12 +1,12 @@
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.main import app
 from app.planning.audit_log import log_workflow_event
 from app.planning.models import CreateWorkflowRequest
 from app.planning.workflow import create_workflow
 
-_NOW = datetime(2026, 8, 22, tzinfo=timezone.utc)
+_NOW = datetime(2026, 8, 22, tzinfo=UTC)
 
 
 def _schema() -> dict:

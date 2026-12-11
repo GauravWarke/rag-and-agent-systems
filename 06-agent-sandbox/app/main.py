@@ -18,7 +18,7 @@ Endpoints:
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import RedirectResponse
@@ -106,7 +106,7 @@ def call_tool(req: ToolCallRequest, request: Request) -> ToolCallResult:
 def create_task(req: AgentTaskRequest, request: Request) -> AgentTask:
     if _rate_limited(request):
         raise HTTPException(status_code=429, detail="Rate limit exceeded, try again shortly.")
-    task = run_task(req, now=datetime.now(timezone.utc))
+    task = run_task(req, now=datetime.now(UTC))
     return _task_store.add(task)
 
 
@@ -135,10 +135,10 @@ def resume(task_id: str, req: ResumeTaskRequest, request: Request) -> AgentTask:
     if task is None:
         raise HTTPException(status_code=404, detail=f"No task with id '{task_id}'.")
     try:
-        updated = resume_task(task, req, now=datetime.now(timezone.utc))
+        updated = resume_task(task, req, now=datetime.now(UTC))
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    _decision_store.add(build_decision_log(task, req, updated, now=datetime.now(timezone.utc)))
+    _decision_store.add(build_decision_log(task, req, updated, now=datetime.now(UTC)))
     return _task_store.add(updated)
 
 

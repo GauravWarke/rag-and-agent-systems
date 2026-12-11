@@ -1,10 +1,10 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.agent.graph import run_task
 from app.core.models import AgentTaskRequest
 from app.observability.tracing import build_trace
 
-_NOW = datetime(2026, 1, 1, tzinfo=timezone.utc)
+_NOW = datetime(2026, 1, 1, tzinfo=UTC)
 
 
 def test_trace_has_one_span_per_step_in_order():

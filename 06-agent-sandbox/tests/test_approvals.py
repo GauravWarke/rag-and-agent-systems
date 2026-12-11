@@ -1,11 +1,11 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.agent.approvals import build_approval_queue
 from app.agent.graph import run_task
 from app.agent.planner import Planner, ToolPlan
 from app.core.models import AgentTaskRequest
 
-_NOW = datetime(2026, 1, 1, tzinfo=timezone.utc)
+_NOW = datetime(2026, 1, 1, tzinfo=UTC)
 
 
 class _FixedPlanner(Planner):

@@ -7,7 +7,7 @@ created through the API.
 from __future__ import annotations
 
 import itertools
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.business_api.models import (
     CreateTicketRequest,
@@ -22,7 +22,7 @@ from app.business_api.models import (
 
 
 def _dt(year: int, month: int, day: int) -> datetime:
-    return datetime(year, month, day, tzinfo=timezone.utc)
+    return datetime(year, month, day, tzinfo=UTC)
 
 
 _CUSTOMERS: list[Customer] = [
@@ -89,7 +89,7 @@ def create_ticket(req: CreateTicketRequest) -> Ticket:
         subject=req.subject,
         description=req.description,
         status="open",
-        created_at=datetime.now(timezone.utc),
+        created_at=datetime.now(UTC),
     )
     _TICKETS.append(ticket)
     return ticket
@@ -111,7 +111,7 @@ def create_refund(req: IssueRefundRequest) -> Refund:
         amount_cents=req.amount_cents,
         reason=req.reason,
         status="issued",
-        created_at=datetime.now(timezone.utc),
+        created_at=datetime.now(UTC),
     )
     _REFUNDS.append(refund)
     return refund
