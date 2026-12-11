@@ -51,3 +51,10 @@ Python 3.11 · FastAPI · Pydantic v2 · pytest + ruff · Docker · GitHub Actio
 [`ROADMAP.md`](./ROADMAP.md) tracks what's done and what's queued. The builder updates it as it goes.
 
 ---
+
+
+---
+
+## Copyright
+
+© 2026 Gaurav Warke. All rights reserved. This project is shared for viewing only. Copying, reusing, reverse engineering or using it to train AI is not permitted without written permission. See [LICENSE](LICENSE). To ask for permission, contact me on [LinkedIn](https://www.linkedin.com/in/gaurav-warke-b5493b394).

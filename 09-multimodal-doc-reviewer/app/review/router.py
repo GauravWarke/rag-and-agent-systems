@@ -7,7 +7,7 @@ hasn't already.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
@@ -121,7 +121,7 @@ def submit_correction(document_id: str, correction: CorrectionRequest) -> FieldC
         corrected_value=correction.corrected_value,
         reviewer=correction.reviewer,
         reason=correction.reason,
-        corrected_at=datetime.now(timezone.utc).isoformat(),
+        corrected_at=datetime.now(UTC).isoformat(),
     )
     return correction_store.add(record)
 

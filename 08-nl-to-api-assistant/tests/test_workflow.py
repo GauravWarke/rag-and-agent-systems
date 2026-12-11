@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -6,7 +6,7 @@ from app.main import app
 from app.planning.models import CreateWorkflowRequest, ResumeWorkflowRequest
 from app.planning.workflow import create_workflow, resume_workflow
 
-_NOW = datetime(2026, 8, 22, tzinfo=timezone.utc)
+_NOW = datetime(2026, 8, 22, tzinfo=UTC)
 
 
 def _schema() -> dict:

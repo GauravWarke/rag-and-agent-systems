@@ -12,7 +12,7 @@ are actually known to the business).
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 from app.core.models import DocumentType
 from app.validation.models import ValidationIssue
@@ -74,7 +74,7 @@ def parse_date(raw: str) -> date | None:
     text = raw.strip()
     for fmt in _DATE_FORMATS:
         try:
-            return datetime.strptime(text, fmt).replace(tzinfo=timezone.utc).date()
+            return datetime.strptime(text, fmt).replace(tzinfo=UTC).date()
         except ValueError:
             continue
     return None

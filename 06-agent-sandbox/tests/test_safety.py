@@ -1,11 +1,11 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.agent.decisions import build_decision_log
 from app.agent.graph import resume_task, run_task
 from app.core.models import AgentTaskRequest, ResumeTaskRequest
 from app.observability.safety import build_safety_analytics
 
-_NOW = datetime(2026, 1, 1, tzinfo=timezone.utc)
+_NOW = datetime(2026, 1, 1, tzinfo=UTC)
 
 
 def test_safety_analytics_on_empty_history():

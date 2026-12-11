@@ -4,7 +4,7 @@ gated by risk-based confirmation/approval.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
@@ -28,7 +28,7 @@ _store = WorkflowStore()
 @router.post("/workflows", response_model=Workflow)
 def create(req: CreateWorkflowRequest, request: Request) -> Workflow:
     openapi_schema = request.app.openapi()
-    workflow = create_workflow(req, openapi_schema, now=datetime.now(timezone.utc))
+    workflow = create_workflow(req, openapi_schema, now=datetime.now(UTC))
     log_workflow_event("create", workflow)
     return _store.add(workflow)
 
@@ -65,7 +65,7 @@ def resume(workflow_id: str, req: ResumeWorkflowRequest, request: Request) -> Wo
     if workflow is None:
         raise HTTPException(status_code=404, detail=f"No workflow with id '{workflow_id}'.")
     try:
-        updated = resume_workflow(workflow, req, now=datetime.now(timezone.utc), openapi_schema=request.app.openapi())
+        updated = resume_workflow(workflow, req, now=datetime.now(UTC), openapi_schema=request.app.openapi())
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     log_workflow_event("resume", updated)

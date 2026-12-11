@@ -4,7 +4,7 @@ downstream OCR (Phase 2) and extraction (Phase 3) stages.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
@@ -45,7 +45,7 @@ async def upload_document(file: UploadFile = _UPLOAD_FILE_PARAM) -> Document:
         id=str(uuid4()),
         filename=file.filename or "unknown",
         content_type=file.content_type,
-        uploaded_at=datetime.now(timezone.utc).isoformat(),
+        uploaded_at=datetime.now(UTC).isoformat(),
         document_type=doc_type,
         document_type_confidence=confidence,
         pages=pages,

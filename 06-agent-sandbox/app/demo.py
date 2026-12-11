@@ -6,7 +6,7 @@ required, matching this repo's offline-runnable-by-default convention.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.agent.graph import run_task
 from app.core.models import AgentTask, AgentTaskRequest
@@ -27,7 +27,7 @@ def _render_task(label: str, task: AgentTask) -> str:
 
 
 def run_demo() -> str:
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     safe_task = run_task(
         AgentTaskRequest(user_id="u_analyst", request="what is 340 * 12 for the quarterly total?"),
